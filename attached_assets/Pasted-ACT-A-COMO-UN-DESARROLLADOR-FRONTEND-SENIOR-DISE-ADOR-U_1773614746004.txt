@@ -1,0 +1,155 @@
+ACTÚA COMO UN DESARROLLADOR FRONTEND SENIOR + DISEÑADOR UI/UX.
+Genera un sitio web COMPLETO, moderno y profesional de CASINO ONLINE entretenimiento) llamado:
+“MONEYMAN CASINO”
+REQUISITOS OBLIGATORIOS (NO NEGOCIABLES)
+AUTENTICACIÓN: Inicio de sesión SOLO con Google usando Firebase Authentication (SDK modular).
+No permitir email/contraseña, ni Facebook, ni Apple.
+Botón “Entrar con Google” en navbar y en una página/overlay de login.
+Mostrar estado de sesión: avatar, nombre, email, botón “Cerrar sesión”.
+Proteger la sección “Caja / Depósitos” para que solo usuarios logueados puedan acceder.
+PAGOS: SOLO con TARJETA de CRÉDITO o DÉBITO.
+NO incluir PayPal, crypto, transferencias, MercadoPago ni otros métodos.
+Crear una página “CAJA” (cashier) con:
+Depósito con tarjeta (Visa/Mastercard)
+Retiro (simulado) a tarjeta (solo UI + validación)
+IMPORTANTE: NO integrar pasarelas reales. Todo es simulación front-end con mensajes tipo:
+“Depósito simulado aprobado (demo)”. Aun así, la UX debe parecer real.
+LEGAL: Incluir age-gate +18 al entrar (modal obligatorio).
+“Soy mayor de 18” (acepta y guarda en localStorage)
+“Salir” (redirige a una página segura o bloquea el contenido)
+Sección “Juego Responsable”, “Términos”, “Privacidad” y “Soporte”.
+TODO en ESPAÑOL (es-ES). Moneda principal USD con selector visual (USD / EUR / MXN) solo para mostrar (con conversión simulada).
+DISEÑO VISUAL (CASINO PREMIUM, ENERGÉTICO)
+Fondo principal: negro profundo (#050508) y azul noche (#0B1020)
+Primario: verde dinero (#00FF85) para CTAs y saldos
+Secundario: dorado (#FFD700) para jackpots y VIP
+Acentos: magenta neón (#FF2BD6) para promos
+Texto: blanco (#FFFFFF), gris claro (#C9D1D9)
+Tipografías (Google Fonts):
+Títulos: Bebas Neue o Anton
+Cuerpo: Inter o Poppins
+Efectos:
+Glow neón en botones y tarjetas
+Animaciones suaves (CSS transitions)
+Scroll reveal con AOS.js
+Carruseles con Swiper.js
+Contadores animados para Jackpot y Ofertas
+Fondo con gradientes animados sutiles
+ESTRUCTURA DE PÁGINAS (ARCHIVOS A GENERAR)
+index.html (Home)
+juegos.html (Catálogo con filtros y búsqueda)
+juego.html (Detalle de un juego + botón “Jugar” y “Demo”)
+caja.html (Depósitos/Retiros SOLO tarjeta)
+vip.html (Programa VIP)
+promos.html (Promociones)
+soporte.html (FAQ + formulario)
+legal.html (Términos, Privacidad, Juego Responsable)
+404.html (Página 404 personalizada)
+styles.css (todo el diseño)
+main.js (toda la lógica UI, localStorage, filtros, carrito/selecciones si aplica)
+firebase.js (init Firebase + provider Google)
+auth.js (login/logout y protección de rutas)
+data.js (data mock de juegos, proveedores, promos)
+NAVBAR (sticky)
+Logo “MONEYMAN CASINO” (icono de moneda/dado)
+Menú: Inicio | Juegos | En Vivo | Promos | VIP | Caja | Soporte
+Buscador en tiempo real (filtra juegos)
+Botón CTA: “JUGAR AHORA”
+Área cuenta:
+Si NO logueado: botón “Entrar con Google”
+Si logueado: avatar + nombre + “Saldo: $X” + botón “Cerrar sesión”
+HOME (index.html)
+Top bar tipo ticker:
+“Bono de bienvenida: 100% hasta $200”
+“Depósitos instantáneos con tarjeta”
+“Login rápido con Google”
+HERO con 2 CTAs:
+H1: “EL CASINO DONDE MANDA EL DINERO”
+Sub: “Slots, Ruleta, Blackjack y Casino en Vivo (DEMO)”
+CTA1: “VER JUEGOS”
+CTA2: “IR A CAJA”
+Badge: “JACKPOT PROGRESIVO” con contador que sube (simulado)
+Sección “Juegos Destacados” (grid 8)
+Sección “En Vivo” (3 cards: Ruleta/Blackjack/Baccarat) (solo demo UI)
+Sección “Promos” (3 promos con contador)
+Sección “Por qué Moneyman”:
+🔒 Seguridad UI (demo)
+⚡ Velocidad
+💳 Solo tarjeta
+✅ Login con Google
+Testimonios (carousel)
+Footer completo con links legales
+JUEGOS (juegos.html)
+Filtros:
+Categoría: Slots / Ruleta / Blackjack / Crash / En Vivo
+Proveedor (mock): Pragmatic, Evolution, NetEnt (solo nombres, demo)
+Volatilidad: baja/media/alta
+RTP (rango slider simulado)
+Ordenar: Popular / Nuevo / RTP / A-Z
+Cards:
+Thumbnail (placeholder)
+Nombre
+Etiquetas: “Nuevo”, “Hot”, “Jackpot”
+Botones: “Demo” y “Jugar”
+Búsqueda instantánea
+DETALLE JUEGO (juego.html)
+Hero del juego con info:
+RTP, volatilidad, proveedor, min apuesta
+Botón “JUGAR (DEMO)” abre un modal “Modo demo” con animación (sin gambling real)
+Botón “Añadir a favoritos”
+Juegos relacionados
+CAJA (caja.html) — SOLO TARJETA
+Si no está logueado: bloquear y mostrar CTA “Entrar con Google”
+Panel saldo (simulado) + historial (localStorage)
+Tabs: “Depósito” / “Retiro”
+Formulario tarjeta (validación en tiempo real):
+Monto
+Número de tarjeta (formato 4-4-4-4)
+Nombre en tarjeta
+Exp (MM/AA)
+CVV (3/4)
+Detección de marca (Visa/Mastercard) por prefijo (UI)
+Checkbox “Acepto términos”
+Botón grande: “CONFIRMAR DEPÓSITO (DEMO)”
+Mensajes de éxito/error con toasts
+AUTENTICACIÓN FIREBASE (SDK MODULAR) — CÓDIGO OBLIGATORIO
+En firebase.js inicializa Firebase con ESTE config (sin cambiarlo, solo úsalo):
+const firebaseConfig = {
+apiKey: "AIzaSyBDnBEfhIXKziPYRkvIybGEYQt_CEyW-W8",
+authDomain: "royalgold-f909a.firebaseapp.com",
+projectId: "royalgold-f909a",
+storageBucket: "royalgold-f909a.firebasestorage.app",
+messagingSenderId: "402449230241",
+appId: "1:402449230241:web:6ed72ec9d5ea228c2d03e0",
+measurementId: "G-3F4X60NDQ0"
+};
+En auth.js implementar:
+loginConGoogle(): signInWithPopup(auth, googleProvider)
+logout()
+onAuthStateChanged para actualizar UI en todas las páginas
+protectPage(): si requiere auth y no hay user -> redirigir a index.html o mostrar modal login
+JAVASCRIPT (main.js) — FUNCIONALIDADES
+Age-gate +18 (localStorage)
+Búsqueda en tiempo real
+Filtros y ordenamiento
+Favoritos (localStorage)
+Jackpot counter incremental (simulado)
+Promos countdown
+Toast notifications
+Persistencia de saldo e historial (localStorage)
+UI responsive completa
+RESPONSIVE
+Mobile 375px: navbar con hamburger + drawer; grids 1-2 columnas
+Tablet 768px: 2-3 columnas
+Desktop 1440px: 4 columnas
+Botones grandes táctiles, accesibilidad, buen contraste
+SEO / PERF
+Meta tags (title/description/og)
+Imágenes con alt
+Lazy loading
+Estructura H1/H2/H3 correcta
+ENTREGA
+Genera el CÓDIGO COMPLETO de todos los archivos por separado.
+Usa solo HTML/CSS/JS vanilla + CDN para Swiper y AOS.
+Comentarios claros en el código.
+Debe verse INCREÍBLE, premium y con fuerte llamado a la acción. : no es demo

@@ -1,0 +1,25 @@
+packages:
+  "firebase": "Authentication via Google Sign-In"
+  "zustand": "Local storage state management for balance, history, and settings"
+  "framer-motion": "Page transitions, animated jackpots, and scroll reveals"
+  "react-hook-form": "Form state management"
+  "@hookform/resolvers": "Zod resolver for forms"
+
+images:
+  - path: "artifacts/moneyman-casino/public/images/hero-bg.png"
+    description: "Dark premium casino background with abstract neon green and magenta glowing light trails, elegant and energetic"
+    aspect_ratio: "16:9"
+  - path: "artifacts/moneyman-casino/public/images/live-roulette.png"
+    description: "A glamorous live casino roulette wheel in a dark luxurious room with neon accents"
+    aspect_ratio: "16:9"
+  - path: "artifacts/moneyman-casino/public/images/vip-badge.png"
+    description: "A 3D golden casino chip or crown glowing intensely against a dark background, representing VIP status"
+    aspect_ratio: "1:1"
+  - path: "artifacts/moneyman-casino/public/images/promo-banner.png"
+    description: "Abstract composition of floating casino chips, playing cards, and glowing neon green dollar signs on black"
+    aspect_ratio: "3:4"
+
+notes:
+  - "App uses Firebase Google Sign-In (modular SDK v10) for auth"
+  - "All data persistence (balance, history, favorites) is managed locally via Zustand + localStorage"
+  - "No real money is processed. All transactions are simulated for the demo"

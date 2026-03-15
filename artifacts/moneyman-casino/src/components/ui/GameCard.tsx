@@ -1,13 +1,43 @@
-import { Link } from "wouter";
-import { Heart, Play } from "lucide-react";
+import { Link, useLocation } from "wouter";
+import { Heart, Play, Lock } from "lucide-react";
 import { Game } from "@/data/games";
 import { useCasinoStore } from "@/store/use-casino-store";
+import { useAuth } from "@/hooks/use-auth";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
 
 export function GameCard({ game }: { game: Game }) {
-  const { toggleFavorite, isFavorite } = useCasinoStore();
+  const { toggleFavorite, isFavorite, balance } = useCasinoStore();
+  const { user, loginWithGoogle } = useAuth();
+  const [, navigate] = useLocation();
+  const { toast } = useToast();
   const fav = isFavorite(game.id);
+
+  const handlePlay = (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (!user) {
+      toast({
+        title: "Inicia sesión para jugar",
+        description: "Debes iniciar sesión con Google para acceder a los juegos.",
+        variant: "destructive"
+      });
+      loginWithGoogle();
+      return;
+    }
+    if (balance <= 0) {
+      toast({
+        title: "Saldo insuficiente",
+        description: "Necesitas tener saldo en tu cuenta para jugar. Realiza un depósito primero.",
+        variant: "destructive"
+      });
+      navigate("/caja");
+      return;
+    }
+    navigate(`/juego/${game.id}`);
+  };
+
+  const isLocked = !user || balance <= 0;
 
   return (
     <div className="group relative bg-card border border-border rounded-2xl overflow-hidden transition-all duration-300 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 flex flex-col">
@@ -19,27 +49,43 @@ export function GameCard({ game }: { game: Game }) {
       </div>
 
       {/* Favorite Button */}
-      <button 
-        onClick={(e) => { e.preventDefault(); toggleFavorite(game.id); }}
+      <button
+        onClick={(e) => {
+          e.preventDefault();
+          if (!user) { loginWithGoogle(); return; }
+          toggleFavorite(game.id);
+        }}
         className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center transition-colors hover:bg-black/80"
       >
         <Heart className={`w-4 h-4 transition-colors ${fav ? "fill-accent text-accent" : "text-white"}`} />
       </button>
 
       {/* Thumbnail */}
-      <div className={`relative aspect-[4/3] w-full bg-gradient-to-br ${game.color} flex items-center justify-center overflow-hidden`}>
-        <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors" />
-        <span className="font-display text-4xl text-white/90 transform group-hover:scale-110 transition-transform duration-500 text-center px-4 leading-none">
-          {game.name}
-        </span>
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-black">
+        <img
+          src={game.image}
+          alt={game.name}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          loading="lazy"
+        />
+        <div className="absolute inset-0 bg-black/10 group-hover:bg-black/30 transition-colors" />
 
         {/* Hover Overlay */}
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-sm bg-background/40">
-          <Link href={`/juego/${game.id}`} className="w-full px-6">
-            <Button className="w-full bg-primary text-primary-foreground hover:bg-primary font-bold rounded-full box-shadow-neon">
-              <Play className="w-4 h-4 mr-2 fill-current" /> JUGAR (DEMO)
-            </Button>
-          </Link>
+          <Button
+            onClick={handlePlay}
+            className={`w-auto px-8 font-bold rounded-full ${
+              isLocked
+                ? 'bg-muted-foreground/50 text-white cursor-pointer'
+                : 'bg-primary text-primary-foreground hover:bg-primary box-shadow-neon'
+            }`}
+          >
+            {isLocked ? (
+              <><Lock className="w-4 h-4 mr-2" /> {!user ? 'INICIAR SESIÓN' : 'DEPOSITAR'}</>
+            ) : (
+              <><Play className="w-4 h-4 mr-2 fill-current" /> JUGAR</>
+            )}
+          </Button>
         </div>
       </div>
 
@@ -51,7 +97,7 @@ export function GameCard({ game }: { game: Game }) {
         </div>
         <div className="flex justify-between items-center mt-4 text-xs font-mono text-muted-foreground">
           <span>RTP: <span className="text-primary">{game.rtp}%</span></span>
-          <span className="capitalize text-right">{game.category}</span>
+          <span className="capitalize text-right">{game.volatility}</span>
         </div>
       </div>
     </div>

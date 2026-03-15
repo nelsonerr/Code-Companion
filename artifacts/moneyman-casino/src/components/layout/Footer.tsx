@@ -18,7 +18,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-              El casino en línea líder donde el entretenimiento premium se encuentra con pagos instantáneos (simulados). Exclusivo para mayores de edad.
+              El casino en línea líder donde el entretenimiento premium se encuentra con pagos instantáneos. Exclusivo para mayores de 18 años.
             </p>
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold text-muted-foreground mr-2">MONEDA (VISTA):</span>
@@ -75,7 +75,7 @@ export function Footer() {
         </div>
 
         <div className="pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} MoneyMan Casino. Todos los derechos reservados. DEMO APP.</p>
+          <p>© {new Date().getFullYear()} MoneyMan Casino. Todos los derechos reservados.</p>
           <div className="flex gap-4 opacity-50 grayscale">
             {/* Mock payment methods visually */}
             <div className="h-6 w-10 bg-white rounded flex items-center justify-center text-black font-bold">V</div>

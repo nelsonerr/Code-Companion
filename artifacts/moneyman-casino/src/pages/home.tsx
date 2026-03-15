@@ -48,7 +48,7 @@ export default function Home() {
                 MANDA EL <span className="text-primary">DINERO</span>
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-xl leading-relaxed">
-                Slots exclusivas, ruleta en vivo y mesas VIP. Únete ahora con tu cuenta de Google y prueba la experiencia definitiva (Versión Demo).
+                Slots exclusivas, ruleta en vivo y mesas VIP. Únete ahora con tu cuenta de Google y vive la experiencia definitiva.
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4">
@@ -59,7 +59,7 @@ export default function Home() {
                 </Link>
                 <Link href="/caja">
                   <Button variant="outline" className="w-full sm:w-auto text-lg h-14 px-8 font-bold border-white/20 hover:bg-white/10 hover:border-white/40 rounded-xl bg-black/20 backdrop-blur-md">
-                    DEPÓSITOS (DEMO)
+                    DEPÓSITOS Y RETIROS
                   </Button>
                 </Link>
               </div>
@@ -117,15 +117,15 @@ export default function Home() {
         <div className="container mx-auto px-4 relative z-10">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-display mb-4">Por qué elegir <span className="text-primary">MoneyMan</span></h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">La plataforma de simulación más avanzada para probar juegos de casino sin riesgos reales.</p>
+            <p className="text-muted-foreground max-w-2xl mx-auto">La plataforma de entretenimiento premium con los mejores juegos y las mejores condiciones para ganar.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
-              { icon: <ShieldCheck className="w-8 h-8" />, title: "Seguridad Total", desc: "Simulación segura sin riesgo financiero real." },
-              { icon: <Zap className="w-8 h-8" />, title: "Pagos Rápidos", desc: "Depósitos y retiros simulados al instante en tu caja." },
-              { icon: <CreditCard className="w-8 h-8" />, title: "Tarjetas Aceptadas", desc: "Interfaz realista para ingreso de datos." },
-              { icon: <LogIn className="w-8 h-8" />, title: "Google Login", desc: "Acceso en un clic sin contraseñas complicadas." },
+              { icon: <ShieldCheck className="w-8 h-8" />, title: "Seguridad SSL 256-bit", desc: "Todas tus transacciones están protegidas con cifrado bancario de nivel militar." },
+              { icon: <Zap className="w-8 h-8" />, title: "Pagos Instantáneos", desc: "Depósitos confirmados en segundos. Retiros procesados en menos de 24 horas." },
+              { icon: <CreditCard className="w-8 h-8" />, title: "+60 Métodos de Pago", desc: "Bancos locales, tarjetas y billeteras de más de 15 países disponibles." },
+              { icon: <LogIn className="w-8 h-8" />, title: "Google Login Seguro", desc: "Acceso en un clic con tu cuenta de Google. Sin contraseñas complicadas." },
             ].map((feature, i) => (
               <div key={i} className="glass-panel p-8 rounded-2xl text-center group hover:-translate-y-2 transition-transform duration-300 hover:border-primary/50">
                 <div className="w-16 h-16 mx-auto bg-background rounded-full flex items-center justify-center text-primary mb-6 border border-primary/20 group-hover:box-shadow-neon transition-all">
